@@ -1,38 +1,165 @@
-.App {
-  text-align: center;
+:root {
+  --bg: #0b0d12;
+  --bg-accent: #0e1117;
+  --text: #e6e9ef;
+  --muted: #a0a7b4;
+  --brand: #7c9cff;
+  --glow: 0 0 24px rgba(124, 156, 255, 0.45);
+  --border: rgba(255, 255, 255, 0.08);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 15% 10%, rgba(124,156,255,0.08), transparent 60%),
+              radial-gradient(1000px 700px at 85% 80%, rgba(124,156,255,0.06), transparent 60%),
+              var(--bg);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.6;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  overflow: hidden;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+.grid {
+  position: absolute;
+  inset: -50% -50% -50% -50%;
+  background:
+    linear-gradient(transparent 23px, rgba(255,255,255,0.04) 24px, transparent 25px),
+    linear-gradient(90deg, transparent 23px, rgba(255,255,255,0.04) 24px, transparent 25px);
+  background-size: 50px 50px;
+  transform: perspective(600px) rotateX(60deg) translateY(10%);
+  filter: blur(2px);
+  animation: grid-drift 30s linear infinite;
+}
+
+@keyframes grid-drift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 0 1000px, 1000px 0; }
+}
+
+.card {
+  position: relative;
+  width: min(720px, 92vw);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 32px 28px;
+  box-shadow: 0 10px 50px rgba(0,0,0,0.35), var(--glow);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+.chip {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #c7d2fe;
+  background: rgba(124,156,255,0.12);
+  border: 1px solid rgba(124,156,255,0.25);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
 }
 
-.App-link {
-  color: #61dafb;
+.title {
+  margin: 16px 0 8px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.muted { color: var(--muted); }
+
+.desc {
+  margin: 8px 0 18px;
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.glow-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #c7d2fe, #7c9cff);
+  box-shadow: 0 0 14px rgba(124,156,255,0.8);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.progress {
+  margin-top: 18px;
+  height: 10px;
+  background: var(--bg-accent);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.bar {
+  height: 100%;
+  width: 18%;
+  background: linear-gradient(90deg, #5c7cff, #8aa8ff);
+  box-shadow: var(--glow);
+  animation: progress 6s ease-in-out infinite;
+}
+
+@keyframes progress {
+  0% { width: 12%; }
+  40% { width: 68%; }
+  60% { width: 42%; }
+  100% { width: 92%; }
+}
+
+.footer {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-accent);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.sky { position: absolute; inset: 0; pointer-events: none; }
+.star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: #c7d2fe;
+  border-radius: 50%;
+  opacity: 0.75;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.25); }
 }
